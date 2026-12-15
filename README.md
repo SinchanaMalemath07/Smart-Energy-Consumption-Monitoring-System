@@ -6,16 +6,7 @@ The Smart Energy Consumption Monitoring System is a frontend web application tha
 
 This is a **frontend-only** project built with HTML, CSS and JavaScript. There is no backend, no MySQL database and no real IoT hardware involved. Device data is saved in browser `localStorage`, so it remains available after refreshing the page.
 
-## Features
 
-### Feature 1: Login and Registration
-
-- Modern Login page with username/email and password fields
-- Show/hide password option on Login and Registration pages
-- Form validation with inline error messages
-- Error message for incorrect credentials
-- Registration page with full name, username, email, password and confirm password fields
-- Switch easily between the Login and Registration pages
 - Newly registered users can login with their registered username/email and password
 - Demo authentication handled in the browser (localStorage / sessionStorage)
 
