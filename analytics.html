@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics &amp; Reports | Smart Energy Consumption Monitoring System</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/analytics.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22l8.7-11.5H12L13 2z"/></svg>
+        </span>
+        <span>Smart Energy<small>Consumption Monitoring</small></span>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="devices.html">Devices</a>
+        <a href="analytics.html" class="active">Analytics</a>
+      </nav>
+
+      <div class="nav-user">
+        <span class="avatar" id="userAvatar">A</span>
+        <span class="user-text">
+          <strong id="navUserName">Admin</strong>
+          <span id="navUsername">@admin</span>
+        </span>
+        <button type="button" class="btn-logout" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="welcome-head">
+      <div>
+        <h1>Energy Analytics &amp; Reports</h1>
+        <p>Daily, weekly and monthly consumption charts with period comparison.</p>
+      </div>
+      <button type="button" class="btn-primary btn-auto" id="downloadCsvBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Download CSV Report
+      </button>
+    </div>
+
+    <div class="filter-tabs" role="tablist" aria-label="Report period filter">
+      <button type="button" class="filter-btn" data-period="daily">Daily</button>
+      <button type="button" class="filter-btn active" data-period="weekly">Weekly</button>
+      <button type="button" class="filter-btn" data-period="monthly">Monthly</button>
+    </div>
+
+    <section class="stats-grid four" aria-label="Report summary">
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 14l4-4 3 3 5-6"/></svg></span>
+        </div>
+        <h3>Total Consumption</h3>
+        <p class="stat-value" id="statTotal">0 <small>kWh</small></p>
+        <p class="stat-note">For the selected period</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 8h8"/><path d="M7 13h8"/></svg></span>
+        </div>
+        <h3>Average Consumption</h3>
+        <p class="stat-value" id="statAverage">0 <small>kWh</small></p>
+        <p class="stat-note">Per hour / day / month in this period</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          <span class="trend up">Highest</span>
+        </div>
+        <h3>Highest Consumption</h3>
+        <p class="stat-value" id="statHighest">0 <small>kWh</small></p>
+        <p class="stat-note" id="statHighestLabel">-</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span>
+          <span class="trend down">Lowest</span>
+        </div>
+        <h3>Lowest Consumption</h3>
+        <p class="stat-value" id="statLowest">0 <small>kWh</small></p>
+        <p class="stat-note" id="statLowestLabel">-</p>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 id="analyticsChartTitle">Weekly Energy Consumption</h2>
+            <p id="analyticsChartSubtitle">Electricity used per day this week (kWh)</p>
+          </div>
+          <span class="trend down" id="compareChange">0%</span>
+        </div>
+        <div class="bar-chart" id="analyticsChart" aria-label="Energy consumption chart"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Period Comparison</h2>
+            <p>Current period vs previous period</p>
+          </div>
+        </div>
+        <div class="compare-block">
+          <div class="compare-row-head">
+            <span id="compareCurrentLabel">This week</span>
+            <strong id="compareCurrentValue">0 kWh</strong>
+          </div>
+          <div class="compare-track"><div class="compare-fill current" id="compareCurrentBar"></div></div>
+        </div>
+        <div class="compare-block">
+          <div class="compare-row-head">
+            <span id="comparePreviousLabel">Last week</span>
+            <strong id="comparePreviousValue">0 kWh</strong>
+          </div>
+          <div class="compare-track"><div class="compare-fill previous" id="comparePreviousBar"></div></div>
+        </div>
+        <p class="compare-note">A lower current total with a green percentage means energy was saved compared to the previous period.</p>
+
+        <h3 class="compare-subtitle">Energy-Saving Suggestions</h3>
+        <ul class="tip-list" id="suggestionList"></ul>
+      </article>
+    </section>
+
+    <h2 class="section-title">Consumption Data Table</h2>
+    <section class="panel table-panel">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Period</th><th>Consumption</th><th>Share of Total</th></tr>
+          </thead>
+          <tbody id="reportTableBody"></tbody>
+        </table>
+      </div>
+      <p class="panel-link-row">Use the <strong>Download CSV Report</strong> button above to save this period's data as a CSV file.</p>
+    </section>
+  </main>
+
+  <p class="dashboard-footer">Smart Energy Consumption Monitoring System — analytics use realistic sample data.</p>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>
